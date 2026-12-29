@@ -1,0 +1,20 @@
+<!-- start Simple Custom CSS and JS -->
+<style type="text/css">
+.elementor-147 .elementor-element.elementor-element-ddaef2e .elementor-testimonial__image img{
+	object-fit: contain;
+}
+
+a{
+	color:#326c37;
+}
+
+.testslider .elementor-widget-container .elementor-slick-slider .jet-carousel__item-link img{
+	    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.testslider .jet-carousel__item-inner .jet-carousel__content h5{
+	padding:10px 0;
+}</style>
+<!-- end Simple Custom CSS and JS -->

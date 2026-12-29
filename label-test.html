@@ -1,0 +1,452 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/greenclean/wp-content/plugins/ttc-estimator-portal/app/assets/portal.css?v=260b">
+<style>
+/* Estimator form — match job-report edit-block chrome */
+main.page-shell{max-width:980px;margin:28px auto;padding:0 20px 40px}
+#jobClient{font-weight:700;color:var(--gf-ink)}
+body.list-mode .job-state{display:none!important}
+body.list-mode #form{display:none!important}
+.job-state{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.list-view{margin-top:8px}
+.list-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
+.list-tools input[type=search]{flex:1;min-width:200px}
+#saveStatus:empty,.sync:empty,.panel-status:empty{display:none}
+.titles{min-width:0;flex:1 1 280px}
+
+#form.v15-form{
+  display:flex;flex-direction:column;gap:18px;
+  max-width:980px;margin:0;padding:0;background:transparent;border:0;box-shadow:none
+}
+.v15-form > section,
+.v15-form > article,
+.v15-form > .form-end{
+  background:rgba(252,253,251,.9);
+  border:1px solid rgba(197,212,201,.7);
+  border-radius:var(--gf-radius);
+  box-shadow:var(--gf-shadow-sm);
+  padding:18px 20px;
+  margin:0
+}
+.v15-form h2{
+  margin:0 0 14px;padding:0;border:0;
+  font:700 20px/1.25 var(--font-display);
+  letter-spacing:-.02em;color:var(--gf-forest)
+}
+.v15-form h3{
+  margin:18px 0 10px;padding:0;border:0;
+  font:700 16px/1.3 var(--font-display);color:var(--gf-pine)
+}
+.v15-form .muted{color:var(--gf-muted);font-size:13px;margin:0 0 12px}
+.v15-form .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;align-items:start}
+.v15-form .grid > .field-span{grid-column:1/-1}
+.v15-form .other-field,.v15-form .conditional-fields{display:flex;flex-direction:column;gap:4px;margin-top:8px;min-width:0}
+.v15-form .other-field[hidden],.v15-form .conditional-fields[hidden]{display:none!important}
+.v15-form .compactChoices{margin-top:0}
+.v15-form details.compactChoices > summary{
+  cursor:pointer;list-style:none;font-weight:500;color:var(--gf-ink);
+  padding:11px 13px;border:1px solid #b7c8bc;border-radius:10px;background:#fff
+}
+.v15-form details.compactChoices > summary::-webkit-details-marker{display:none}
+.v15-form details.compactChoices[open] > summary{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-color:var(--gf-line-soft)}
+.v15-form details.compactChoices .checks{padding:10px;border:1px solid #b7c8bc;border-top:0;border-radius:0 0 10px 10px;background:#fff}
+
+.v15-form .grid > div,
+.v15-form #docs > div,
+.v15-form #office > div,
+.v15-form #pricingMeta > div,
+.v15-form article .grid > div{
+  display:flex;flex-direction:column;align-items:stretch;min-width:0
+}
+.v15-form label{
+  display:block;
+  font-weight:600;font-size:13.5px;line-height:1.35;
+  color:var(--gf-ink);
+  margin:14px 0 6px;padding:0
+}
+.v15-form .grid > div > label:first-child,
+.v15-form #docs > div > label:first-child,
+.v15-form #office > div > label:first-child,
+.v15-form #pricingMeta > div > label:first-child,
+.v15-form article .grid > div > label:first-child{margin-top:0}
+.v15-form input,.v15-form select,.v15-form textarea{width:100%;max-width:100%}
+.v15-form .checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.v15-form .checks label{
+  font-weight:500;margin:0;padding:8px 10px;
+  border:1px solid var(--gf-line-soft);border-radius:8px;
+  display:flex;gap:8px;align-items:flex-start;background:#fff
+}
+.v15-form .checks input{width:auto;margin-top:2px}
+.v15-form .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.v15-form .photos figure{margin:0;background:#fff;border:1px solid var(--gf-line-soft);border-radius:10px;padding:8px}
+.v15-form .photos img{width:100%;height:160px;object-fit:contain;display:block}
+.v15-form .serviceHead{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin:0;padding:2px 0;cursor:pointer;user-select:none
+}
+.v15-form .serviceHead h3{margin:0;flex:1 1 auto;min-width:0}
+.v15-form .serviceBody{margin-top:12px}
+.v15-form article.is-collapsed .serviceBody{display:none}
+.v15-form .serviceToggle{
+  color:var(--gf-pine);border-color:var(--gf-line);background:#fff
+}
+.v15-form .serviceToggle svg{transition:transform .18s ease}
+.v15-form article.is-collapsed .serviceToggle svg{transform:rotate(-90deg)}
+.v15-form .serviceHead .icon-btn.danger{cursor:pointer}
+
+.v15-form .total{font-size:18px;font-weight:700;color:var(--gf-forest);margin:0 0 10px}
+.v15-form .icon-btn{
+  padding:8px;min-width:38px;height:38px;flex:none;
+  display:inline-flex;align-items:center;justify-content:center
+}
+.v15-form .icon-btn svg{display:block;width:18px;height:18px}
+.v15-form .icon-btn.danger{
+  color:var(--gf-danger);border-color:rgba(176,42,55,.35);background:rgba(255,248,248,.96)
+}
+.v15-form .icon-btn.danger:hover{background:var(--gf-danger-soft)}
+.v15-form .photo-remove{position:absolute;top:8px;right:8px}
+.v15-form .photos figure{position:relative}
+#gfConfirm{
+  position:fixed;inset:0;z-index:120;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(12,28,20,.52);backdrop-filter:blur(3px)
+}
+#gfConfirm .box{
+  width:100%;max-width:420px;margin:0;
+  background:var(--gf-paper);border:1px solid var(--gf-line-soft);
+  border-radius:16px;padding:22px 24px;
+  box-shadow:0 24px 70px rgba(10,24,16,.28)
+}
+#gfConfirm .box h2{margin:0;font-size:20px;color:var(--gf-forest);font-family:var(--font-display)}
+#gfConfirm .box p{margin:12px 0 0;color:var(--gf-muted);font-size:14px;line-height:1.45}
+#gfConfirm .form-actions{justify-content:flex-end;margin-top:18px}
+#gfConfirm button.remove{background:var(--gf-danger-soft);color:var(--gf-danger);border-color:#e6c4c1}
+/* compactChoices chrome handled above */
+.v15-form article{
+  background:#fff;border:1px solid var(--gf-line-soft);border-radius:10px;
+  box-shadow:none;padding:14px 16px;margin:12px 0 0
+}
+.v15-form #pricingToggle{width:100%}
+.v15-form .printval{display:none}
+.v15-form .form-end{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.v15-form button.remove{background:var(--gf-danger-soft);color:var(--gf-danger)}
+.v15-form .admin-note{
+  border:1px solid #b9d3c4;background:#edf6f0;padding:12px;border-radius:10px;color:#174c32;margin:12px 0
+}
+@media(max-width:650px){
+  main.page-shell{margin:0;padding:56px 12px 28px}
+  #form.v15-form{gap:14px}
+  .v15-form > section,.v15-form > article,.v15-form > .form-end{padding:14px 16px;border-radius:12px}
+  .v15-form .grid,.v15-form .photos{grid-template-columns:1fr}
+}
+@media print{
+  .portal,.portal-menu-btn,.portal-scrim,.page-head,.noprint,input[type=file],button{display:none!important}
+  body{background:#fff!important}
+  main.page-shell{margin:0;padding:0;max-width:none}
+  #form.v15-form{gap:0}
+  .v15-form input:not([type=checkbox]):not([type=file]),.v15-form textarea,.v15-form select{display:none!important}
+  .v15-form .printval{display:block;white-space:pre-wrap;margin:4px 0 10px}
+  .v15-form .checks label{display:none}
+  .v15-form .checks label:has(input:checked){display:inline-flex}
+  .v15-form > section,.v15-form > article,.v15-form > .form-end,
+  .v15-form article{border:0;box-shadow:none;padding:8px 0;background:transparent}
+  @page{size:A4;margin:12mm}
+}
+
+/* Breadcrumb row + layout switcher */
+.crumb-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 0 8px;padding:0;background:transparent;border:0;box-shadow:none
+}
+.crumb-row .crumb{
+  margin:0;padding:0;background:transparent!important;border:0;box-shadow:none
+}
+.crumb,.crumb-link,.crumb-current,.crumb-sep{background:transparent!important;box-shadow:none}
+.view-switch{
+  display:inline-flex;align-items:center;gap:0;flex:none;
+  border:1px solid var(--gf-line);border-radius:999px;overflow:hidden;background:#fff
+}
+.view-switch button{
+  appearance:none;margin:0;border:0;border-radius:0;padding:6px 12px;
+  font:600 12px/1.2 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;
+  background:transparent;color:var(--gf-muted);cursor:pointer;min-width:44px
+}
+.view-switch button.on{background:var(--gf-forest);color:#fff}
+.view-switch button:not(.on):hover{background:rgba(20,53,38,.06);color:var(--gf-pine)}
+body.list-mode .view-switch{display:none!important}
+body.list-mode #stepperBar,body.list-mode #stepNav{display:none!important}
+
+/* V2 stepper */
+#stepperBar{
+  display:none;gap:8px;flex-wrap:wrap;align-items:center;
+  padding:14px 16px;margin:0 0 14px;
+  background:rgba(252,253,251,.9);border:1px solid rgba(197,212,201,.7);
+  border-radius:var(--gf-radius);box-shadow:var(--gf-shadow-sm)
+}
+body.form-v2:not(.list-mode) #stepperBar{display:flex}
+.step-pill{
+  appearance:none;border:1px solid var(--gf-line);background:#fff;color:var(--gf-muted);
+  border-radius:999px;padding:7px 12px;font:600 12.5px/1.2 var(--font-ui);cursor:pointer
+}
+.step-pill:hover{border-color:#b5c7ba;color:var(--gf-pine)}
+.step-pill.on{background:var(--gf-forest);border-color:var(--gf-forest);color:#fff}
+.step-pill.done{color:var(--gf-pine);border-color:#b5c7ba;background:#f3f8f4}
+#stepNav{
+  display:none;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  margin-top:4px
+}
+body.form-v2:not(.list-mode) #stepNav{display:flex}
+#stepNav .step-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+body.form-v2:not(.list-mode) #form.v15-form > section[data-step]{display:none}
+body.form-v2:not(.list-mode) #form.v15-form > section[data-step].step-active{display:block}
+body.form-v1 #stepperBar,body.form-v1 #stepNav{display:none!important}
+@media(max-width:650px){
+  .crumb-row{align-items:flex-start}
+  .view-switch button{padding:6px 10px}
+  #stepperBar{gap:6px;padding:12px}
+  .step-pill{padding:6px 10px;font-size:12px}
+}
+
+body{padding:24px;background:linear-gradient(180deg,#e6efe8,#eef3ef)}
+.list-view,.portal{display:none!important}
+</style></head>
+<body><main class="page-shell"><header class="page-head"><div class="titles"><div class="crumb-row"><nav class="crumb" aria-label="Breadcrumb"><button type="button" class="crumb-link" id="crumbParent">Estimator</button><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" id="crumbCurrent">New job</span></nav><div class="view-switch noprint" role="group" aria-label="Form layout version"><button type="button" id="viewV1" data-view="v1" class="on" aria-pressed="true">V1</button><button type="button" id="viewV2" data-view="v2" aria-pressed="false">V2</button></div></div><h1 id="jobNo">New job</h1><p class="jobline" id="pageSub"><span id="jobClient"></span><span id="jobSite"></span></p><div class="job-state"><p id="saveStatus" role="status"></p><p id="syncState" class="sync" role="status"></p></div></div><div class="page-actions" id="pageActions"></div></header>
+<div id="stepperBar" class="noprint" role="tablist" aria-label="Form steps" hidden></div><div id="form" class="v15-form"><section data-step="1" class="step-active"><h2>1. Client &amp; site details</h2><div id="client" class="grid"></div></section><section data-step="2"><h2>2. Add services / separate quotation items</h2><p class="muted">Choose the first service below. Use + Add Another Service to create a separate assessment for the same client.</p><div class="noprint"><select id="pick"><option value="">Choose a service to add...</option></select></div><div id="items"></div><button id="addAnother" class="noprint" type="button" hidden>+ Add Another Service</button></section><section data-step="3"><h2>3. Site-wide requirements</h2><div id="site" class="grid"></div><div id="docs"></div></section><section data-step="4"><h2>4. Office summary</h2><div id="summary"></div><p class="muted">Labour hours are person-hours, not elapsed job duration. Each service is assessed separately.</p><div id="office"></div><button class="secondary" onclick="printCopy()">Save assessment PDF / share</button><p class="muted">Save PDF using the print dialog, then share the saved file via Teams, WhatsApp, message or email.</p></section><section id="pricingSection" class="noprint" data-step="5"><h2>5. Office use only  -  pricing</h2><button id="pricingToggle" type="button" aria-expanded="false">Open Office Pricing ▾</button><div id="pricingBody" hidden><div id="pricingMeta" class="grid"></div><p>Include travel hours and accommodation in the service price. Select whether machine hire is required and whether it is included or charged separately. </p><p class="admin-note"><strong>Important Note for Admin:</strong> All prices provided in this form are exclusive of GST. Admin must add the applicable GST when preparing the official client quotation or proposal. Ensure any separately charged equipment hire is also included before calculating GST.</p><div id="pricing"></div><button onclick="printCopy(true)">Print office copy with pricing</button><p class="muted">This offline file does not enforce staff permissions.</p><button onclick="send()">Prepare email to office</button><p class="muted">Attach the saved draft or PDF manually. This offline form does not send email automatically.</p></div></section><div id="stepNav" class="noprint" hidden><button type="button" class="secondary" id="stepBack">Back</button><div class="step-actions"><button type="button" class="primary" id="stepNext">Next</button></div></div><div id="endActions" class="form-end noprint">
+<button type="button" class="primary" onclick="saveNow()">Save</button>
+<button type="button" class="secondary" onclick="clearForm()">Clear form</button>
+<button type="button" class="secondary" onclick="printCopy(false)">Print / Save PDF</button>
+</div>
+</div>
+</main>
+<script>
+
+let pending=0;var restoring=false;
+
+const VIEW_KEY='ttc-estimator-form-view';
+const STEP_LABELS=['Client','Services','Site','Summary','Pricing'];
+let formView='v1', formStep=1;
+function readStoredView(){
+  try{const v=localStorage.getItem(VIEW_KEY);if(v==='v1'||v==='v2')return v}catch(e){}
+  return 'v1';
+}
+function setFormView(view,persist){
+  formView=(view==='v2')?'v2':'v1';
+  document.body.classList.toggle('form-v1',formView==='v1');
+  document.body.classList.toggle('form-v2',formView==='v2');
+  const b1=document.getElementById('viewV1'),b2=document.getElementById('viewV2');
+  if(b1){b1.classList.toggle('on',formView==='v1');b1.setAttribute('aria-pressed',String(formView==='v1'))}
+  if(b2){b2.classList.toggle('on',formView==='v2');b2.setAttribute('aria-pressed',String(formView==='v2'))}
+  const bar=document.getElementById('stepperBar'),nav=document.getElementById('stepNav');
+  if(bar)bar.hidden=formView!=='v2';
+  if(nav)nav.hidden=formView!=='v2';
+  if(formView==='v2'){renderStepper();showStep(formStep)}
+  else{
+    document.querySelectorAll('#form > section[data-step]').forEach(s=>s.classList.add('step-active'));
+  }
+  if(persist!==false){try{localStorage.setItem(VIEW_KEY,formView)}catch(e){}}
+}
+function renderStepper(){
+  const bar=document.getElementById('stepperBar');if(!bar)return;
+  bar.replaceChildren();
+  STEP_LABELS.forEach((label,i)=>{
+    const n=i+1;
+    const b=document.createElement('button');
+    b.type='button';b.className='step-pill'+(n===formStep?' on':'')+(n<formStep?' done':'');
+    b.textContent=n+'. '+label;b.setAttribute('role','tab');b.setAttribute('aria-selected',String(n===formStep));
+    b.onclick=()=>showStep(n);
+    bar.append(b);
+  });
+}
+function showStep(n){
+  formStep=Math.max(1,Math.min(STEP_LABELS.length,n|0));
+  document.querySelectorAll('#form > section[data-step]').forEach(s=>{
+    const sn=parseInt(s.getAttribute('data-step'),10)||0;
+    s.classList.toggle('step-active',sn===formStep);
+  });
+  // In stepper, open pricing body when on pricing step
+  if(formStep===5){
+    const body=document.getElementById('pricingBody'),tog=document.getElementById('pricingToggle');
+    if(body){body.hidden=false}
+    if(tog){tog.textContent='Close Office Pricing ▴';tog.setAttribute('aria-expanded','true')}
+  }
+  const back=document.getElementById('stepBack'),next=document.getElementById('stepNext');
+  if(back)back.disabled=formStep<=1;
+  if(next)next.textContent=formStep>=STEP_LABELS.length?'Done':'Next';
+  renderStepper();
+  if(formView==='v2'){
+    const active=document.querySelector('#form > section.step-active');
+    if(active)active.scrollIntoView({block:'start',behavior:'smooth'});
+  }
+}
+function setupFormViewSwitcher(){
+  formView=readStoredView();
+  document.body.classList.add('form-'+formView);
+  const b1=document.getElementById('viewV1'),b2=document.getElementById('viewV2');
+  if(b1)b1.onclick=()=>setFormView('v1');
+  if(b2)b2.onclick=()=>setFormView('v2');
+  const back=document.getElementById('stepBack'),next=document.getElementById('stepNext');
+  if(back)back.onclick=()=>showStep(formStep-1);
+  if(next)next.onclick=()=>{if(formStep>=STEP_LABELS.length){document.getElementById('endActions')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}showStep(formStep+1)};
+  setFormView(formView,false);
+}
+function notice(msg,warn){if(typeof setStatus==='function')setStatus(msg,!!warn)}
+const ICO_TRASH='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zm3-8h1.5v8H9zm4.5 0H15v8h-1.5zM15.5 4l-1-1h-5l-1 1H5v2h14V4z"/></svg>';
+const ICO_CHEVRON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>';
+function askConfirm(title,message,yes){
+  let old=document.getElementById('gfConfirm');if(old)old.remove();
+  let ov=document.createElement('div');ov.id='gfConfirm';ov.className='overlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','gfConfirmTitle');
+  let box=document.createElement('div');box.className='box';
+  let head=document.createElement('div');head.className='box-head';
+  let h=document.createElement('h2');h.id='gfConfirmTitle';h.textContent=title||'Confirm';
+  head.append(h);
+  let p=document.createElement('p');p.textContent=message;
+  let acts=document.createElement('div');acts.className='form-actions';
+  let y=document.createElement('button');y.type='button';y.className='remove';y.textContent='Remove';
+  let n=document.createElement('button');n.type='button';n.className='secondary';n.textContent='Cancel';
+  const close=()=>ov.remove();
+  y.onclick=()=>{close();yes()};n.onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});
+  acts.append(n,y);box.append(head,p,acts);ov.append(box);document.body.append(ov);y.focus();
+}
+function serviceHasData(a){
+  const v=values(a);
+  for(const k in v){
+    const x=v[k];
+    if(typeof x==='boolean'){if(x)return true;continue}
+    if(String(x==null?'':x).trim()!=='')return true;
+  }
+  if(a.photos&&a.photos.length)return true;
+  const pr=prices[a.dataset.key];
+  if(pr&&Object.keys(pr).some(k=>String(pr[k]==null?'':pr[k]).trim()!==''))return true;
+  return false;
+}
+function removeService(a){
+  const go=()=>{delete prices[a.dataset.key];a.remove();summary();markDirty()};
+  if(!serviceHasData(a)){go();return}
+  askConfirm('Remove service','Remove this service and its office pricing? This cannot be undone.',go);
+}
+let activeStatus='In Progress';
+
+/* ---------- V15 Internal Quotation Form (form builders only) ---------- */
+const catalog={"Window Cleaning": {"options": {"Service": ["External only", "Internal only", "Both"], "Scope suggestions": ["Flyscreens", "Balcony glass", "Balustrades", "Frames and tracks", "Cobweb removal"]}, "fields": []}, "Carpet Cleaning": {"options": {"Method": ["Hot water extraction", "Low moisture", "Spot treatment"]}, "fields": []}, "Kitchen Cleaning": {"options": {"Service": ["Kitchen deep cleaning", "Kitchen high cleaning"], "Scope": ["Ceiling", "Walls", "Floors", "Benchtops", "External equipment surfaces", "Stainless steel", "High-level surfaces", "Hood exterior", "Filters"]}, "fields": []}, "Laundry Duct Cleaning": {"options": {"Scope": ["Dryer ducts", "Lint removal", "External vents", "Accessible duct sections"]}, "fields": []}, "Kitchen Exhaust Cleaning": {"options": {"Scope": ["Canopy", "Filters", "Accessible ductwork", "Exhaust fan", "Discharge point"]}, "fields": []}, "Hard Floor Deep Cleaning": {"options": {"Floor type": ["Timber", "Tile", "Vinyl", "Concrete", "Stone", "Other"], "Scope": ["Machine scrub", "Grout cleaning", "Polishing", "Deep cleaning"]}, "fields": []}, "Strip and Seal": {"options": {"Floor type": ["Vinyl sheet", "Vinyl composition tile (VCT)", "Linoleum", "Timber", "Terrazzo", "Sealed concrete", "Rubber", "Other / verify suitability"], "Condition": ["Worn coating", "Heavy buildup", "Scratches", "Uneven finish"]}, "fields": []}, "Gutter Cleaning": {"options": {"Scope": ["Gutters", "Downpipe clearing", "Debris removal"], "Access": ["Ladder", "EWP", "Ground-based vacuum", "Roof access assessment"]}, "fields": []}, "Building Wash": {"options": {"Scope": ["External walls", "External windows", "Eaves", "Cladding", "Cobweb removal"], "Method": ["Soft wash", "Pressure wash", "Manual cleaning"]}, "fields": []}, "Chair Cleaning": {"options": {"Type": ["Fabric", "Vinyl", "Leather", "Other"], "Scope": ["Seat", "Back", "Armrests", "Spot treatment", "Fabric protection"]}, "fields": []}, "Curtain Cleaning": {"options": {"Method": ["On-site", "Off-site", "To be assessed"], "Fabric": ["Wool", "Velvet", "Cotton", "Polyester", "Unknown"]}, "fields": []}, "Pressure Washing": {"options": {"Surface": ["Concrete", "Pavers", "Tiles", "Walls", "Other"], "Condition": ["Moss", "Algae", "Oil", "General dirt"]}, "fields": []}, "Car Park Cleaning": {"options": {"Location": ["External", "Internal basement", "Both"], "Scope": ["Sweeping", "Machine scrubbing", "Pressure washing", "Oil spot treatment"], "Equipment": ["Ride-on scrubber", "Rotary scrubber", "Sweeper", "Pressure washer"]}, "fields": []}, "Solar Panel Cleaning": {"options": {"Access": ["Ground mounted", "Roof mounted", "EWP", "Water-fed pole"]}, "fields": []}, "Regular Commercial Cleaning": {"options": {"Frequency": ["Daily", "Weekly", "Fortnightly", "Monthly", "Other"], "Areas": ["Amenities", "Offices", "Common areas", "Kitchenettes", "Floors", "Bins"]}, "fields": []}, "Other Service": {"options": {}, "fields": ["Service name"]}}; const $=x=>document.getElementById(x);let seq=0;let prices={};function el(t,txt){let n=document.createElement(t);if(txt)n.textContent=txt;return n}function currency(i){i.classList.add('currencyInput');i.parentElement.classList.add('currencyField')}function field(parent,name,type='text',opts=[]){let w=el('div'),l=el('label',name),i=el(type==='textarea'?'textarea':type==='select'?'select':'input');i.dataset.name=name;if(type==='select'){['',...opts].forEach(x=>{let o=el('option',x||'Select / not assessed');o.value=x;i.append(o)})}else if(type!=='textarea'){i.type=type;if(type==='number'){i.min=0;i.step='any'}}if(type==='textarea')w.classList.add('field-span');w.append(l,i);parent.append(w);i.addEventListener('input',summary);return i}function checks(parent,name,opts){let w=el('div'),g=el('div');g.className='checks';w.append(el('label',name),g);opts.forEach(x=>{let l=el('label'),i=el('input');i.type='checkbox';i.dataset.name=name+' | '+x;l.append(i,document.createTextNode(' '+x));g.append(l)});if(parent.classList.contains('grid')||parent.id==='site'||parent.id==='docs')w.classList.add('field-span');parent.append(w);if(parent.id==='site'||parent.id==='docs'){let d=el('details'),sm=el('summary','Select applicable options');d.className='compactChoices';g.replaceWith(d);d.append(sm,g);let update=()=>{let selected=[...g.querySelectorAll('input:checked')].map(i=>i.dataset.name.split(' | ')[1]);sm.textContent=selected.length?selected.join(', '):'Select applicable options'};g.addEventListener('change',update);}return w}function fields(parent,names){names.forEach(x=>field(parent,x))}fields($('client'),['Client / Facility','Site address','Contact person']);const position=field($('client'),'Contact Person Position','select',['General Manager','Facility Manager','Maintenance Manager','Maintenance Officer','Operations Manager','Site Manager','Building Manager','Property Manager','Village Manager','Clinical Manager','Administration Officer','Business Manager','School Principal','Other']);let positionOther=el('div');positionOther.className='other-field';position.parentElement.append(positionOther);const otherPosition=field(positionOther,'Specify Position');function positionVisibility(){positionOther.hidden=position.value!=='Other';}position.addEventListener('change',positionVisibility);positionVisibility();fields($('client'),['Phone','Email','Estimator','Reference / job number']);field($('client'),'Inspection date','date');field($('client'),'Preferred service date / frequency').parentElement.classList.add('field-span');function conditional(parent,control,allowed,build){let host=control.parentElement||parent;host.classList.add('field-span');let w=el('div');w.className='conditional-fields';host.append(w);build(w);let update=()=>w.hidden=!allowed.includes(control.value);control.addEventListener('change',update);control.addEventListener('input',update);update();return w}function otherCheck(parent,title,opts){let wrap=checks(parent,title,[...opts,'Other']);let c=[...wrap.querySelectorAll('[data-name]')].find(i=>i.dataset.name===title+' | Other');let w=el('div');w.className='other-field';wrap.append(w);field(w,title+'  -  specify other');let update=()=>w.hidden=!c.checked;c.addEventListener('change',update);update()}
+for(let n of ['Site access available','Parking / loading available','Water available','Power available'])field($('site'),n,'select',['Yes','No','Restricted','To be confirmed']);otherCheck($('site'),'Working hours',['Business hours','After hours','Weekends','Restricted hours']);otherCheck($('site'),'Resident restrictions',['Occupied areas','Resident movement','Noise restrictions','Infection control','None']);let tr=field($('site'),'Additional travel required','select',['Yes','No','To be confirmed']);conditional($('site'),tr,['Yes'],w=>field(w,'Total combined staff travel hours','number'));let ac=field($('site'),'Accommodation required','select',['Yes','No','To be confirmed']);conditional($('site'),ac,['Yes'],w=>{field(w,'Accommodation days','number');field(w,'Accommodation nights','number')});otherCheck($('site'),'Site hazards / controls',['Working at heights','Slips / trips','Electrical hazards','Chemicals','Suspected asbestos','Residents / public access','Manual handling','Isolation / barricades','PPE','Traffic control']);otherCheck($('site'),'Client responsibilities',['Provide access','Move furniture','Clear work areas','Provide water / power','Notify residents','Arrange shutdown','Provide parking']);field($('site'),'Additional site-wide notes','textarea');$('docs').append(el('h3','Company documents  -  send with proposal'));otherCheck($('docs'),'Company documents',['SWMS','SOP','Public Liability','Workers Compensation','ISO 9001','ISO 45001']);$('docs').append(el('h3','Field staff documents'));otherCheck($('docs'),'Staff documents',['Site Induction','Police Check','Working With Children Check','Updated Flu Vaccine Certificate','COVID Vaccine Certificate']);otherCheck($('docs'),'Site Induction / Does the Client Use a Compliance System?',['Rapid Global','Smartek','Cm3','Conserve','LinkSafe','Avetta','Site-specific induction','Coupa','Task flo','Programmed Facility Management','FM Clarity','Ideagen']);field($('office'),'Management notes / follow-up','textarea');fields($('pricingMeta'),['Pricing completed by','Position']);field($('pricingMeta'),'Pricing date','date');$('pricingToggle').onclick=()=>{let b=$('pricingBody');b.hidden=!b.hidden;$('pricingToggle').textContent=b.hidden?'Open Office Pricing ▾':'Close Office Pricing ▴';$('pricingToggle').setAttribute('aria-expanded',String(!b.hidden))};Object.keys(catalog).forEach(x=>{let o=el('option',x);o.value=x;$('pick').append(o)});function setServiceCollapsed(a,collapsed){
+  a.classList.toggle('is-collapsed',!!collapsed);
+  const tog=a.querySelector('.serviceToggle');
+  if(tog){tog.setAttribute('aria-expanded',String(!collapsed));tog.title=collapsed?'Expand service':'Collapse service'}
+}
+function addServiceItem(name,data){if(!catalog[name])return;
+document.querySelectorAll('#items article').forEach(x=>setServiceCollapsed(x,true));
+let a=el('article');a.dataset.service=name;a.dataset.key=data?.key||String(++seq);seq=Math.max(seq,Number(a.dataset.key)||0);a.photos=[];
+let body=el('div');body.className='serviceBody';
+let h=el('h3',name);
+let tog=document.createElement('button');tog.type='button';tog.className='secondary icon-btn serviceToggle';tog.setAttribute('aria-expanded','true');tog.title='Collapse service';tog.innerHTML=ICO_CHEVRON;
+let r=document.createElement('button');r.type='button';r.className='secondary icon-btn danger';r.title='Remove service';r.setAttribute('aria-label','Remove service');r.innerHTML=ICO_TRASH;r.onclick=ev=>{ev.stopPropagation();removeService(a)};
+let head=el('div');head.className='serviceHead';head.append(tog,h,r);
+head.addEventListener('click',ev=>{if(ev.target.closest('button.danger'))return;setServiceCollapsed(a,!a.classList.contains('is-collapsed'))});
+a.append(head,body);
+let g=el('div');g.className='grid';body.append(g);if(name==='Other Service')field(body,'Service name').placeholder='Enter custom service name';field(body,'Areas','textarea').placeholder='List the areas included in this quotation';field(g,'Overall condition','select',['Light','Moderate','Heavy','Severe','Not assessed']);let c=catalog[name];Object.entries(c.options).forEach(([k,v])=>{if(['Service','Location','Frequency'].includes(k)||(name==='Curtain Cleaning'&&k==='Method'))field(body,k,'select',v);else checks(body,k,v)});if(name==='Curtain Cleaning'){let m=body.querySelector('[data-name=Method]');conditional(body,m,['On-site','Off-site'],w=>{field(w,'Number of rooms','number');field(w,'Number of curtains','number')})}if(name==='Gutter Cleaning'){field(body,'Gutter guards installed','select',['Yes','No','Partial','Not verified']);field(body,'Anchor points installed','select',['Yes','No','Not verified']);field(body,'Anchor point inspection status','select',['Current','Expired','Not available','Not verified']);field(body,'Anchor inspection date / evidence')}field(body,'Scope of Work','textarea').placeholder='Describe exactly what needs to be cleaned and the work required';field(body,'Additional Site Notes','textarea').placeholder='Any notes related to the site, access, client requirements or restrictions';let labor=el('div');labor.className='grid';body.append(labor);field(labor,'Estimated Total Job Hours','number');if(['Window Cleaning','Kitchen Cleaning','Laundry Duct Cleaning','Kitchen Exhaust Cleaning','Gutter Cleaning','Building Wash','Curtain Cleaning','Pressure Washing','Solar Panel Cleaning','Other Service'].includes(name)){let e=field(labor,'EWP required','select',['Yes','No','To be confirmed']);conditional(body,e,['Yes'],w=>{field(w,'EWP type','select',['Scissor lift','Boom lift','Vertical mast lift','Other']);field(w,'EWP size / working height');field(w,'EWP quantity','number');field(w,'EWP hire duration');field(w,'EWP other details')})}let eq=field(labor,'Equipment hire required','select',['Yes','No']);conditional(body,eq,['Yes'],w=>otherCheck(w,'Equipment required',['Boom Lift','Scissor Lift','Ride-on Scrubber','Cherry Picker']));let t=el('p');t.className='total';body.append(t);let f=el('input');f.type='file';f.accept='image/*';f.multiple=true;let ph=el('div');ph.className='photos';body.append(el('label','Site photographs'),f,ph);function render(){ph.replaceChildren();a.photos.forEach((x,i)=>{let fig=el('figure'),im=el('img');im.src=x.src;let cap=el('input');cap.value=x.caption||'';cap.placeholder='Photo caption';cap.oninput=()=>x.caption=cap.value;let b=document.createElement('button');b.type='button';b.className='secondary icon-btn danger photo-remove';b.title='Remove photo';b.setAttribute('aria-label','Remove photo');b.innerHTML=ICO_TRASH;b.onclick=()=>{a.photos.splice(i,1);render();markDirty()};fig.append(im,cap,b);ph.append(fig)})}f.onchange=async()=>{for(let file of f.files){let src=await new Promise((resolve,reject)=>{let reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});a.photos.push({src,caption:file.name})}f.value='';render();markDirty()};$('items').append(a);if(data){let v={...data.values};for(let [old,key] of [['Areas / rooms / buildings','Areas'],['Estimator scope of work / inclusions','Scope of Work'],['Exclusions / assumptions / notes','Additional Site Notes']])if(!(key in v))v[key]=v[old]||'';if(!('Estimated Total Job Hours' in v))v['Estimated Total Job Hours']=(+v['Number of technicians']||0)*(+v['Hours per technician']||0)+(+v['Additional person-hours']||0);restore(a,v);a.photos=data.photos||[];render()}summary()}function values(p){return Object.fromEntries([...p.querySelectorAll('[data-name]')].map(i=>[i.dataset.name,i.type==='checkbox'?i.checked:i.value]))}function restore(p,v){p.querySelectorAll('[data-name]').forEach(i=>{if(v&&i.dataset.name in v){if(i.type==='checkbox')i.checked=!!v[i.dataset.name];else i.value=v[i.dataset.name]}});p.querySelectorAll('select,input[type=checkbox]').forEach(i=>i.dispatchEvent(new Event('change',{bubbles:true})))}function summary(){let s=$('summary');s.replaceChildren();let total=0;let articles=[...document.querySelectorAll('#items article')];articles.forEach((a,index)=>{let v=values(a),n=Math.max(0,+v['Estimated Total Job Hours']||0),name=a.dataset.service==='Other Service'?(v['Service name']||'Other Service'):a.dataset.service;a.querySelector('h3').textContent='Service '+(index+1)+'  -  '+name;a.querySelector('.total').textContent=n.toFixed(2)+' labour hours';s.append(el('p','Service '+(index+1)+'  -  '+name+': '+n.toFixed(2)+' labour hours'));total+=n});let t=el('p','Combined labour: '+total.toFixed(2)+' hours');t.className='total';s.append(t);$('addAnother').hidden=!articles.length;renderPricing(articles);}function renderPricing(articles){let p=$('pricing');let keys=articles.map(a=>a.dataset.key).join(',');if(p.dataset.keys===keys){articles.forEach((a,i)=>{let h=p.children[i]?.querySelector('h3');if(h)h.textContent=a.querySelector('h3').textContent});return}p.dataset.keys=keys;p.replaceChildren();articles.forEach(a=>{let k=a.dataset.key,v=prices[k]||(prices[k]={}),w=el('article');w.append(el('h3',a.querySelector('h3').textContent));let g=el('div');g.className='grid';w.append(g);let total=el('p');if(!v['Machine hire required']&&(v['Separate machine hire description']||+v['Separate machine hire price'])){v['Machine hire required']='Yes';v['Machine hire charging']='Charged separately'}function bind(parent,n,t,opts=[]){let i=field(parent,n,t,opts);i.value=v[n]||'';i.addEventListener('input',()=>{v[n]=i.value;calc()});i.addEventListener('change',()=>{v[n]=i.value;calc()});return i}let servicePrice=bind(g,'Service price','number');currency(servicePrice);servicePrice.parentElement.querySelector('label').textContent='Service price ($)';let required=bind(g,'Machine hire required','select',['Yes','No']);let machine=bind(g,'Separate machine hire description','text');machine.parentElement.querySelector('label').textContent='Machine required (type / size / quantity)';let charging=bind(g,'Machine hire charging','select',['Included in service price','Charged separately']);let hire=bind(g,'Separate machine hire price','number');hire.parentElement.querySelector('label').textContent='Additional machine hire price ($, excluding GST)';currency(hire);bind(g,'Office pricing notes','textarea');function calc(){let yes=required.value==='Yes',extra=yes&&charging.value==='Charged separately';machine.parentElement.hidden=!yes;charging.parentElement.hidden=!yes;hire.parentElement.hidden=!extra;let amount=(+v['Service price']||0)+(extra?(+v['Separate machine hire price']||0):0);total.textContent='Final price (excluding GST): $'+amount.toFixed(2)}w.append(total);p.append(w);calc()})}function state(){return {version:1,assessmentStatus:activeStatus,prices,pricingMeta:values($('pricingMeta')),client:values($('client')),site:values($('site')),docs:values($('docs')),office:values($('office')),items:[...document.querySelectorAll('#items article')].map(a=>({service:a.dataset.service,key:a.dataset.key,values:values(a),photos:a.photos}))}}function save(){const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state())],{type:'application/json'}));a.download='GF Estimator - '+(values($('client'))['Client / Facility']||'Draft')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);notice('Download completed')}async function load(i){try{if(!i.files[0])return;const d=JSON.parse(await i.files[0].text());if(d.version!==1||!Array.isArray(d.items))throw Error('Invalid draft');applyDraft(d);markDirty();notice('Imported draft')}catch(e){notice('Unable to open draft: '+e.message,true)}finally{i.value=''}}function printCopy(includePricing=false){let wasHidden=$('pricingBody').hidden;if(includePricing)$('pricingBody').hidden=false;let closed=[...document.querySelectorAll('.compactChoices:not([open])')];closed.forEach(d=>d.open=true);$('pricingSection').classList.toggle('noprint',!includePricing);document.querySelectorAll('.printval').forEach(x=>x.remove());document.querySelectorAll('input:not([type=checkbox]):not([type=file]),textarea,select').forEach(i=>{if(i.closest('.noprint')||i.closest('[hidden]'))return;let d=el('div',i.value||' - ');d.className='printval';i.after(d)});window.print();closed.forEach(d=>d.open=false);$('pricingBody').hidden=wasHidden;$('pricingSection').classList.add('noprint')}function send(){let v=values($('client'));location.href='mailto:info@greenfacility.com.au?subject='+encodeURIComponent('Internal estimate - '+v['Client / Facility'])+'&body='+encodeURIComponent('Please review the attached site assessment.\n\n'+$('summary').innerText+'\n\nAttach the saved PDF or draft before sending.')}$('pick').addEventListener('change',()=>{const name=$('pick').value;if(!name)return;addServiceItem(name);$('pick').value='';$('items').lastElementChild.scrollIntoView({block:'start'});});$('addAnother').onclick=()=>{let w=el('div');w.className='noprint';let l=el('label','Choose another service'),p=$('pick').cloneNode(true);p.removeAttribute('id');p.value='';w.append(l,p);$('addAnother').before(w);$('addAnother').disabled=true;p.onchange=()=>{if(!p.value)return;addServiceItem(p.value);w.remove();$('addAnother').disabled=false;$('items').lastElementChild.scrollIntoView({block:'start'});};let cancel=el('button','Cancel');cancel.className='secondary';cancel.onclick=()=>{w.remove();$('addAnother').disabled=false;};w.append(cancel);p.focus();};summary();
+
+
+function meaningful(d){
+  if(!d)return false;
+  if(Array.isArray(d.items)&&d.items.length)return true;
+  const filled=o=>{
+    if(!o||typeof o!=='object')return false;
+    return Object.values(o).some(v=>{
+      if(typeof v==='boolean')return v;
+      if(v&&typeof v==='object')return filled(v);
+      return String(v==null?'':v).trim()!=='';
+    });
+  };
+  if(filled(d.client)||filled(d.site)||filled(d.docs)||filled(d.office)||filled(d.pricingMeta)||filled(d.prices))return true;
+  return false;
+}
+function applyDraft(d){
+  d=d||{};
+  restoring=true;
+  try{
+    $('items').replaceChildren();
+    $('pricing').replaceChildren();
+    $('pricing').dataset.keys='';
+    prices={};seq=0;
+    for(const id of ['client','site','docs','office','pricingMeta']){
+      const p=$(id);if(!p)continue;
+      p.querySelectorAll('[data-name]').forEach(i=>{if(i.type==='checkbox')i.checked=false;else i.value=''});
+      restore(p,d[id]||{});
+    }
+    prices=d.prices||{};
+    (Array.isArray(d.items)?d.items:[]).forEach(x=>addServiceItem(x.service,x));
+    if(typeof positionVisibility==='function')positionVisibility();
+    $('pricingBody').hidden=true;
+    $('pricingToggle').textContent='Open Office Pricing ▾';
+    $('pricingToggle').setAttribute('aria-expanded','false');
+    $('pick').value='';
+    $('addAnother').disabled=false;
+    document.querySelectorAll('#addAnother ~ .noprint, #items + .noprint:not(button)').forEach(x=>{if(x.id!=='addAnother'){/* keep */}});
+    document.querySelectorAll('#form .noprint').forEach(x=>{
+      if(x.id==='addAnother'||x.id==='pricingSection'||x.id==='endActions'||x.querySelector&&x.querySelector('#pick'))return;
+      if(x.tagName==='DIV'&&x.querySelector('select')&&!x.querySelector('#pick')&&x.previousElementSibling&&x.previousElementSibling.id==='addAnother')x.remove();
+    });
+    // remove temporary "choose another service" rows
+    [...document.querySelectorAll('#form .noprint')].forEach(x=>{
+      if(x.id||x.contains($('pick'))||x.contains($('addAnother'))||x.id==='pricingSection'||x.classList.contains('form-end'))return;
+      if(x.querySelector('label')&&/Choose another service/i.test(x.textContent||''))x.remove();
+    });
+    summary();
+  }finally{restoring=false}
+}
+
+function captureState(){const st=state();st.v=3;return st}
+function estApply(st){
+  st=st||{};
+  if(st.version===1||st.v===3||(st.client&&Array.isArray(st.items))){
+    activeStatus=st.assessmentStatus||'In Progress';
+    applyDraft({client:st.client||{},site:st.site||{},docs:st.docs||{},office:st.office||{},pricingMeta:st.pricingMeta||{},prices:st.prices||{},items:Array.isArray(st.items)?st.items:[],assessmentStatus:activeStatus});
+    return;
+  }
+  applyDraft({items:[]});
+  if(typeof setStatus==='function')setStatus('This saved job used the previous form layout and could not be loaded into the new quotation form.',true);
+}
+function resetAssessment(silent){activeStatus='In Progress';applyDraft({items:[]});if(!silent&&typeof setStatus==='function')setStatus('');if(!silent)window.scrollTo(0,0)}
+function estIsBlank(){return !meaningful(state())}
+function formMeta(st){
+  const c=(st&&st.client)||{};
+  const items=Array.isArray(st&&st.items)?st.items:[];
+  let photos=0;items.forEach(it=>{photos+=(it.photos||[]).length});
+  return {client:c['Client / Facility']||'',site:c['Site address']||'',estimator:c['Estimator']||'',date:c['Inspection date']||'',status:st.assessmentStatus||activeStatus||'',photos};
+}
+const APP={
+  key:'estimator',endpoint:'assessments',
+  words:{one:'job',many:'jobs',mine:'Saved jobs',all:'All jobs',newTitle:'New job',pageTitle:'Green Facility Site Assessment',dateLabel:'Assessed',
+    empty:'No saved jobs yet. A job appears here as soon as you start filling in the form.',saveFail:' Use Save to keep a copy on this device.'},
+  capture:()=>captureState(),
+  apply:st=>estApply(st),
+  reset:silent=>resetAssessment(silent),
+  isBlank:()=>estIsBlank(),
+  meta:st=>formMeta(st),
+  beforeSave:()=>{try{summary()}catch(e){}},
+  headerLine:()=>{const c=values($('client'));return {client:c['Client / Facility']||'',site:''}},
+  rowActions(r,btn){btn('Print','secondary',async()=>{await openRecord(r.id);if(currentId===r.id)printCopy(false)})},
+  init(){
+    const imp=document.getElementById('importFile');
+    if(imp){imp.accept='.json,application/json';imp.addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.version!==1||!Array.isArray(d.items))throw Error('Invalid draft');applyDraft(d);markDirty();setStatus('Imported draft')}catch(err){setStatus('Unable to open draft: '+err.message,true)}};r.readAsText(f)})}
+  },
+  afterInit(){}
+};
+
+
+setupFormViewSwitcher();
+window.__validate=function(){
+  const out={};
+  out.view=document.body.classList.contains('form-v2')?'v2':'v1';
+  out.switcher=!!document.querySelector('.view-switch');
+  out.v1on=document.getElementById('viewV1')?.classList.contains('on');
+  out.v2on=document.getElementById('viewV2')?.classList.contains('on');
+  const steps=[...document.querySelectorAll('#form > section[data-step]')];
+  out.sections=steps.length;
+  out.visible=steps.filter(s=>getComputedStyle(s).display!=='none').map(s=>s.getAttribute('data-step'));
+  out.stepperDisplay=getComputedStyle(document.getElementById('stepperBar')).display;
+  out.stepNavDisplay=getComputedStyle(document.getElementById('stepNav')).display;
+  out.crumbBg=getComputedStyle(document.querySelector('.crumb-row')).backgroundColor;
+  out.crumbNavBg=getComputedStyle(document.querySelector('.crumb')).backgroundColor;
+  return out;
+};
+</script></body></html>
