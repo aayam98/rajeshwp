@@ -1,0 +1,15 @@
+.elementor-1027 .elementor-element.elementor-element-d47bcbe{--display:flex;}.elementor-widget-text-editor{font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-weight:var( --e-global-typography-text-font-weight );color:var( --e-global-color-text );}.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:var( --e-global-color-primary );}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap, .elementor-widget-text-editor.elementor-drop-cap-view-default .elementor-drop-cap{color:var( --e-global-color-primary );border-color:var( --e-global-color-primary );}/* Start custom CSS */h1 {
+  font-family: 'Helvetica', sans-serif; /* Set a modern, clean font */
+  font-size: 2.5rem; /* Adjust the size of the heading */
+  font-weight: bold; /* Bold the text */
+  color: #2c3e50; /* Dark gray-blue color for the heading */
+  text-align: center; /* Center the heading on the page */
+  text-transform: uppercase; /* Convert text to uppercase */
+  letter-spacing: 2px; /* Add space between letters */
+  margin: 20px 0; /* Add margin to top and bottom */
+  padding-bottom: 10px; /* Add padding below the text */
+  border-bottom: 4px solid #3498db; /* Add a blue border below the heading */
+  background-color: #f7f9fb; /* Light background color */
+  border-radius: 8px; /* Add rounded corners */
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+}/* End custom CSS */

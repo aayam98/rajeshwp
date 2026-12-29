@@ -1,0 +1,3 @@
+Dec 02 2026 07:35:47
+{"type":1024,"message":"Function Elementor\\Core\\Experiments\\Manager::warn_removed_or_hidden_dependency was called <strong>incorrectly<\/strong>. Feature mega-menu depends on hidden experiment nested-elements. Please see <a href=\"https:\/\/developer.wordpress.org\/advanced-administration\/debug\/debug-wordpress\/\">Debugging in WordPress<\/a> for more information. (This message was added in version 4.4.2.)","file":"\/Applications\/MAMP\/htdocs\/greenclean\/wp-includes\/functions.php","line":6260}
+
